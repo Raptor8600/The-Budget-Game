@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Budget Game - Finance Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>The Budget Game</h1>
+            <div class="stats-bar">
+                <div class="stat">Net Worth: <span id="net-worth">$0</span></div>
+                <div class="stat">Cash: <span id="cash">$1,000</span></div>
+                <div class="stat">Stock Price: <span id="stock-price">$100</span></div>
+                <div class="stat">Happiness: <span id="happiness">80%</span></div>
+                <div class="stat">Month: <span id="month">1</span></div>
+            </div>
+            <div id="retirement-progress-container">
+                <div class="progress-label">Retirement Goal ($50,000): <span id="progress-percent">0%</span></div>
+                <div class="progress-bg">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="game-view" class="card">
+                <div id="custom-modal" class="event-box hidden">
+                    <h5 class="modal-origin">The Budget Game says:</h5>
+                    <h2 id="modal-title">Life Update</h2>
+                    <p id="modal-description">Something happened!</p>
+                    <button id="close-modal">Got it</button>
+                </div>
+
+                <div id="status-card">
+                    <h2>Monthly Budget</h2>
+                    <ul id="budget-list">
+                        <li>Rent: -$500</li>
+                        <li>Groceries: -$200</li>
+                        <li>Salary: +$2,500</li>
+                    </ul>
+                    <hr>
+                    <div class="total">Leftover: <span id="savings-potential">$1,800</span></div>
+                </div>
+
+                <div id="market-outlook" class="sub-card">
+                    <div class="sub-card-header">Market Outlook</div>
+                    <div class="outlook-grid">
+                        <div class="sentiment-container">
+                            <div class="outlook-label">Sentiment: <span id="market-news">Neutral</span></div>
+                            <div class="gauge-bg">
+                                <div id="sentiment-gauge"></div>
+                            </div>
+                            <div class="gauge-labels"><span>Bearish</span><span>Bullish</span></div>
+                        </div>
+                        <div class="trend-container">
+                            <div class="outlook-label">Price Trend (6mo)</div>
+                            <div id="price-sparkline" class="sparkline"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="actions">
+                    <button id="btn-save" class="action-btn primary">Save $500</button>
+                    <button id="btn-buy-stock" class="action-btn secondary">Buy 1 Stock</button>
+                    <button id="btn-sell-stock" class="action-btn secondary">Sell 1 Stock</button>
+                    <button id="btn-spend" class="action-btn danger">Treat Yourself ($200)</button>
+                </div>
+
+                <div id="shop-card" class="card" style="margin-top: 2rem; border-color: #cbd5e1; background: #f1f5f9;">
+                    <h2 style="font-size: 1rem; margin-bottom: 1rem;">Life Upgrades (Invest in yourself!)</h2>
+                    <div class="shop-grid">
+                        <button id="buy-course" class="shop-btn">🎓 Certification ($2k)</button>
+                        <button id="buy-car" class="shop-btn">🚗 Reliable Car ($5k)</button>
+                        <button id="buy-vlog" class="shop-btn">📹 Vlog Setup ($1k)</button>
+                        <button id="buy-bed" class="shop-btn">🛌 Luxury Bed ($1.2k)</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside id="education-panel" class="card">
+                <h3>AlphaBet Team's Tip 💡</h3>
+                <p id="tip-text">Welcome to the real world! Your first goal is to build an <strong>Emergency
+                        Fund</strong> of at least $1,000.</p>
+            </aside>
+        </main>
+
+        <div id="victory-modal" class="event-box hidden">
+            <h2>🏆 Financial Freedom!</h2>
+            <p id="victory-text">You've reached $50,000 in Net Worth while staying happy! You can now retire on your own
+                terms. AlphaBet Team is proud of you.</p>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+
+        <footer>
+            <button id="next-month-btn">Start Next Month →</button>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>
