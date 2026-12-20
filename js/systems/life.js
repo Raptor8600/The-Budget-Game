@@ -627,6 +627,7 @@
 
         let chance = 0.05 + (s.familyHappiness < 40 ? 0.15 : s.familyHappiness < 70 ? 0.05 : 0) + D.LIFESTYLES[s.lifestyle].sick;
         if (BG.groups && (BG.groups.has(s, 'run') || BG.groups.has(s, 'pickleball'))) chance *= 0.7; // staying active
+        if (BG.background) chance *= BG.background.sickMult(s); // grew up around medicine
         if (s.stress > 70) chance += (s.stress - 70) / 300; // stress wears down your immune system
         if (s.immunityMonths > 0) { s.immunityMonths--; chance = 0; }
 

@@ -38,7 +38,7 @@
         nightlight: { icon: '🌙', name: 'Star nightlight', cost: 20, min: 2, lines: ['Your nightlight put stars on the ceiling. You counted them until you fell asleep.'] },
         fairy: { icon: '✨', name: 'Fairy lights', cost: 30, min: 6, lines: ['You lay on your bed under the fairy lights and planned your whole future.', 'Fairy lights on, music low, door closed. Your own little world.'] },
         posters: { icon: '🖼️', name: 'Posters for your walls', cost: 25, min: 6, lines: ['You rearranged your posters for the fifth time. Now the room is perfect.'] },
-        beanbag: { icon: '🫘', name: 'Giant beanbag', cost: 60, min: 4, lines: ['You sank into the beanbag with a comic and didn't move for three hours.'] },
+        beanbag: { icon: '🫘', name: 'Giant beanbag', cost: 60, min: 4, lines: ['You sank into the beanbag with a comic and didn\'t move for three hours.'] },
         fishtank: { icon: '🐠', name: 'Fish tank', cost: 120, min: 5, lines: ['You named every fish. One of them is clearly the leader. His name is Captain.', 'You watched the fish for twenty minutes. Very calming. Very important research.'] },
         telescope: { icon: '🔭', name: 'Telescope', cost: 180, min: 7, smart: true, lines: ['You saw the rings of Saturn through your telescope. Actual rings. You ran to get your parent.', 'You stayed up looking at the moon. Every crater has a name now. Your names.'] },
         console: { icon: '🎮', name: 'Game console', cost: 400, min: 7, lines: ['You and your sibling had a tournament. The controller got thrown. (Gently.)', 'One more level. One more level. It\'s midnight.'] },

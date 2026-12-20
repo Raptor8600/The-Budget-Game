@@ -55,7 +55,7 @@
         }
         // Burglary: surveillance is the difference.
         const nw = R.netWorth(s);
-        let rob = (0.006 + (nw > 1e6 ? 0.008 : 0) + (nw > 20e6 ? 0.008 : 0)) * D.SURVEILLANCE[s.surveillance || 'none'].rob * (BG.upbringing.has(s, 'streetwise') ? 0.5 : 1);
+        let rob = (0.006 + (nw > 1e6 ? 0.008 : 0) + (nw > 20e6 ? 0.008 : 0)) * D.SURVEILLANCE[s.surveillance || 'none'].rob * (BG.upbringing.has(s, 'streetwise') ? 0.5 : 1) * (BG.background ? BG.background.robMult(s) : 1);
         if (U.chance(rob)) {
             const loss = Math.round(Math.min(Math.max(0, s.cash) * 0.25, 800 + nw * 0.0006));
             if (s.surveillance && s.surveillance !== 'none' && U.chance(0.5)) G.note('📷 Burglars caught on camera', 'Someone tried to break in. Your system recorded everything and police recovered what they took.', 'good');
