@@ -93,10 +93,20 @@
     PJ.parentsWith = (s, test) => (s.family ? s.family.parents : []).filter(p => p.alive && PJ.of(p) && test(PJ.of(p), p));
     const fill = (p, text) => U.pf(p, String(text).replace(/\{p\}/g, `${p.role}`));
     // The Family tab shows each parent's perk under their job.
-    PJ.badge = (p) => { const j = PJ.of(p); return j && p.alive ? `<br><span class="muted small">${j.icon} ${U.pf(p, j.perk)}${j.risk ? ' ⚠️' : ''}</span>` : ''; };
+    PJ.badge = (p) => {
+        const j = PJ.of(p), s = BG.state && BG.state.current; if (!p.alive) return '';
+        const total = s && s.family && s.family.parents.includes(p) ? PJ.coverTotal(s, p) : null;
+        const ins = total === null ? '' : total ? ` · 🛡️ ${U.money(total)} life insurance` : ' · 🛡️ no life insurance';
+        return `<br><span class="muted small">${j ? `${j.icon} ${U.pf(p, j.perk)}${j.risk ? ' ⚠️' : ''}` : ''}${ins}</span>`;
+    };
 
     // ---- Monthly: stories, good parenting moments, time away, close calls, perks -------------------------------
     PJ.tick = (s) => {
+        const sf = s.family;
+        if (sf && sf.survivor && sf.survivor.some(x => x.kind === 'ss') && age(s) >= 18) {
+            sf.survivor = sf.survivor.filter(x => x.kind !== 'ss');
+            G.note('🏛️ Survivor benefits ended', 'You turned 18, so the Social Security survivor checks stopped.', 'info');
+        }
         if (!kid(s)) return;
         const a = age(s), k = s.kid;
         for (const p of s.family.parents) {
@@ -157,8 +167,69 @@
                 if (s.endless && s.stage !== 'adult') continue;
                 if (U.chance(j.risk)) {
                     G.note(`🕯️ ${p.role} died on the job`, fill(p, { 'Police officer': '{p} was killed in the line of duty. Officers in dress uniform filled the church. They folded a flag and gave it to your family.', 'Truck driver': '{p} died in a crash on the highway, hundreds of miles from home.', 'Electrician': '{p} was killed in an accident on a job site.', 'Warehouse picker': '{p} died in an accident at the warehouse. The company sent flowers and a form letter.', 'Mechanic': '{p} died when a car slipped off a lift at the shop.' }[p.job] || '{p} died in an accident at work.'), 'bad');
-                    KL.parentDies(s, p);
+                    p._onJob = true; KL.parentDies(s, p);
                 }
+            }
+            return out;
+        };
+    }
+
+    // ---- When a parent dies: what keeps the family afloat ------------------------------------------------
+    // Real safety nets, so a death is a blow but not always a financial collapse:
+    //   🏢 group life insurance through work (most jobs with benefits; 1-2x salary)
+    //   🛡️ a private life policy (more common the better off the family is; about 10x salary)
+    //   🎖️ line-of-duty benefit + survivor pension (police killed on duty)
+    //   🦺 workers' comp death benefit (anyone killed at work)
+    //   🏛️ Social Security survivor benefits: a monthly check for each kid under 18
+    // A cashier with no benefits and no policy leaves the family with almost nothing: that's the lesson.
+    const BR = ['poverty', 'working', 'middle', 'upper', 'wealthy', 'dynasty'];
+    const NO_BENEFITS = new Set(['Between jobs', 'Dishwasher', 'Cashier', 'Warehouse picker', 'Heir to the family fortune', 'Philanthropist']);
+    PJ.LOD_BENEFIT = 480000; // federal public-safety officers' death benefit, roughly
+    PJ.cover = (s, p) => {
+        if (p.cover) return p.cover;
+        const f = s.family || {}, r = Math.max(0, BR.indexOf(f.bracket)), yr = Math.max(0, p.income || 0) * 12;
+        const groupX = NO_BENEFITS.has(p.job) ? (U.chance(0.15) ? 1 : 0) : U.chance([0.35, 0.75, 0.92, 0.96, 0.98, 0.5][r]) ? [1, 1, 1.5, 2, 2, 1][r] : 0;
+        const priv = U.chance([0.08, 0.3, 0.55, 0.7, 0.8, 0.5][r]) ? Math.round(yr * U.rand(8, 12) / 5000) * 5000 : 0;
+        return (p.cover = { group: Math.round(yr * groupX / 1000) * 1000, priv });
+    };
+    PJ.coverTotal = (s, p) => { const c = PJ.cover(s, p); return c.group + c.priv; };
+    // Survivor checks and pensions add to the household's monthly income.
+    const fincome = F.income;
+    F.income = (f) => fincome(f) + (f && f.survivor ? f.survivor.reduce((a, x) => a + x.amt, 0) : 0);
+    if (KL && KL.parentDies) {
+        const dies = KL.parentDies;
+        KL.parentDies = (s, p, ...rest) => {
+            const f0 = s.family, onJob = !!p._onJob; delete p._onJob;
+            const c = PJ.cover(s, p), mo = Math.max(0, p.income || 0), yr = mo * 12;
+            const kids = s.stage !== 'adult' ? 1 + (KL.bornSibs ? KL.bornSibs(s).filter(x => KL.sibAge(s, x) < 18).length : 0) : 0;
+            const lines = [];
+            let lump = 0;
+            if (c.group) { lump += c.group; lines.push(`🏢 work life insurance ${U.money(c.group)}`); }
+            if (c.priv) { lump += c.priv; lines.push(`🛡️ ${p.name}'s life insurance policy ${U.money(c.priv)}`); }
+            if (onJob && p.job === 'Police officer') { lump += PJ.LOD_BENEFIT; lines.push(`🎖️ line-of-duty death benefit ${U.money(PJ.LOD_BENEFIT)}`); }
+            else if (onJob) { const wc = Math.round(yr * 3 / 1000) * 1000; lump += wc; lines.push(`🦺 workers' comp death benefit ${U.money(wc)}`); }
+            const together = f0 && f0.together && f0.parents.some(x => x.alive && x !== p);
+            const out = dies(s, p, ...rest);
+            const f = s.family; // may be a guardian's household now
+            if (lump > 0) {
+                if (together) { f.savings += lump; G.note('💐 The family will be okay', `${lines.join(' + ')}. ${U.money(lump)} went to the family. It doesn't fill the empty chair, but the bills are covered.`, 'info'); }
+                else { const heirs = 1 + (KL.bornSibs ? KL.bornSibs(s).length : 0); KL.receive(s, Math.round(lump / heirs), `${lines.join(' + ')} paid out to ${p.name}'s children`); }
+            } else if (together) G.note('🧾 No life insurance', `${p.name} had no life insurance and no benefits through work. With ${U.pro(p).their} paycheck gone, money at home is about to get very tight.`, 'bad');
+            // Monthly support for the household that's raising you. Police killed on duty get the department pension
+            // instead: many police departments don't pay into Social Security.
+            const lodPension = together && onJob && p.job === 'Police officer';
+            if (f && kids && mo > 0 && !lodPension) {
+                // Social Security's own formula (roughly): the benefit base (PIA) from the parent's earnings, 75% of it
+                // per child, plus 75% for a surviving parent raising them, capped at the family maximum (~175%).
+                const pia = 0.9 * Math.min(mo, 1230) + 0.32 * Math.max(0, Math.min(mo, 7400) - 1230) + 0.15 * Math.max(0, Math.min(mo, 14000) - 7400);
+                const ss = Math.round(Math.min(0.75 * pia * (kids + (together ? 1 : 0)), 1.75 * pia, mo * 0.85) / 10) * 10; // never more than the paycheck it replaces
+                (f.survivor = f.survivor || []).push({ kind: 'ss', amt: ss, from: p.name });
+                G.note('🏛️ Survivor benefits', `Social Security will send ${U.money(ss)} a month for ${kids > 1 ? `you and your ${kids - 1 === 1 ? 'sibling' : 'siblings'}` : 'you'} until you turn 18, to help replace ${p.name}'s income.`, 'info');
+            }
+            if (f && lodPension && mo > 0) {
+                const pen = Math.round(mo * 0.5 / 10) * 10;
+                (f.survivor = f.survivor || []).push({ kind: 'pension', amt: pen, from: p.name });
+                G.note('🎖️ Survivor pension', `The department will pay ${U.money(pen)} a month to the family for life. (Like many police departments, it doesn't pay into Social Security, so this pension is the family's monthly support.)`, 'info');
             }
             return out;
         };
