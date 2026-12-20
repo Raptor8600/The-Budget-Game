@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Source for share-card.png (the link preview image, 1200x630). Re-render it with a 1200x630 screenshot of this page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body { font-family: 'Outfit', system-ui, sans-serif; color: #ece9f7; position: relative; isolation: isolate;
+        background: radial-gradient(90% 120% at 20% 0%, #3b2a6b 0%, #14101f 55%, #0e0c18 100%); }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); z-index: -1; }
+    .a { width: 520px; height: 520px; background: #a78bfa; opacity: .45; top: -220px; left: -120px; }
+    .b { width: 520px; height: 520px; background: #f472b6; opacity: .4; top: 140px; right: -160px; }
+    .c { width: 420px; height: 420px; background: #4ade80; opacity: .16; bottom: -260px; left: 380px; }
+    .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: center; height: 100%; padding: 0 64px; }
+    .badge { display: inline-block; font-weight: 700; font-size: 20px; padding: 6px 16px; border-radius: 99px; background: rgba(167, 139, 250, .18); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, .35); }
+    h1 { white-space: nowrap; font-size: 104px; line-height: .9; font-weight: 800; letter-spacing: -.045em; margin: 22px 0 22px;
+        background: linear-gradient(100deg, #a78bfa 0%, #f472b6 55%, #fb923c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { font-size: 27px; line-height: 1.3; color: #c9c4de; font-weight: 500; max-width: 600px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .chip { font-size: 19px; font-weight: 600; padding: 7px 14px; border-radius: 99px; background: rgba(26, 23, 38, .75); border: 1px solid #3a3452; }
+    .phone { background: rgba(26, 23, 38, .88); border: 1px solid #3a3452; border-radius: 28px; padding: 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); transform: rotate(2.5deg); }
+    .nw { border-radius: 18px; padding: 18px 20px; background: linear-gradient(100deg, #a78bfa, #f472b6); color: #140f24; }
+    .nw small { font-weight: 700; font-size: 14px; letter-spacing: .06em; opacity: .75; }
+    .nw b { display: block; font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+    .bar { height: 8px; background: rgba(20, 15, 36, .25); border-radius: 9px; margin-top: 8px; }
+    .bar i { display: block; height: 100%; width: 78%; background: #140f24; border-radius: 9px; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .tile { background: #221e31; border: 1px solid #2f2a42; border-radius: 14px; padding: 12px 14px; }
+    .tile small { font-size: 13px; font-weight: 700; color: #a19cba; letter-spacing: .05em; }
+    .tile b { display: block; font-size: 26px; font-weight: 800; }
+    .pos { color: #4ade80; }
+    .ev { margin-top: 14px; background: #221e31; border: 1px solid #2f2a42; border-left: 4px solid #4ade80; border-radius: 12px; padding: 12px 14px; font-size: 18px; font-weight: 600; }
+    .ev span { display: block; color: #a19cba; font-weight: 500; font-size: 15px; margin-top: 2px; }
+</style>
+</head>
+<body>
+    <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+    <div class="wrap">
+        <div>
+            <span class="badge">💸 Free life-sim RPG · play in your browser</span>
+            <h1>The Budget<br>Game</h1>
+            <p>Live a whole life and learn real money skills: budgeting, investing, careers, love and family.</p>
+            <div class="chips"><span class="chip">📈 Investing</span><span class="chip">🏠 Homes</span><span class="chip">💍 Family</span><span class="chip">🏀 Sports</span></div>
+        </div>
+        <div class="phone">
+            <div class="nw"><small>NET WORTH</small><b>$1,248,900</b><div class="bar"><i></i></div></div>
+            <div class="tiles">
+                <div class="tile"><small>HAPPINESS</small><b>82% 😊</b></div>
+                <div class="tile"><small>CASH FLOW</small><b class="pos">+$6,420</b></div>
+            </div>
+            <div class="ev">🏡 You bought your first home!<span>Age 31 · 20% down · 30-year fixed</span></div>
+            <div class="ev" style="border-left-color:#f472b6">💍 Jordan said yes!<span>Wedding budget: $18,000</span></div>
+        </div>
+    </div>
+</body>
+</html>
