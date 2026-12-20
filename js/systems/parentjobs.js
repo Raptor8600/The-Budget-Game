@@ -204,7 +204,7 @@
             const kids = s.stage !== 'adult' ? 1 + (KL.bornSibs ? KL.bornSibs(s).filter(x => KL.sibAge(s, x) < 18).length : 0) : 0;
             const lines = [];
             let lump = 0;
-            if (c.group) { lump += c.group; lines.push(`🏢 work life insurance ${U.money(c.group)}`); }
+            if (c.group) { lump += c.group; lines.push(`${c.groupLabel || '🏢 work life insurance'} ${U.money(c.group)}`); }
             if (c.priv) { lump += c.priv; lines.push(`🛡️ ${p.name}'s life insurance policy ${U.money(c.priv)}`); }
             if (onJob && p.job === 'Police officer') { lump += PJ.LOD_BENEFIT; lines.push(`🎖️ line-of-duty death benefit ${U.money(PJ.LOD_BENEFIT)}`); }
             else if (onJob) { const wc = Math.round(yr * 3 / 1000) * 1000; lump += wc; lines.push(`🦺 workers' comp death benefit ${U.money(wc)}`); }
