@@ -761,3 +761,9 @@ a.btn.primary.ts-cta { box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 
 /* Venmo tip link in the top bar: a quiet icon next to the theme toggle. */
 .tip-link { display: inline-grid; place-items: center; text-decoration: none; margin-right: .35rem; opacity: .8; }
 .tip-link:hover, .tip-link:focus-visible { opacity: 1; }
+
+/* Sibling rows: the one-on-one buttons sit on their own line under the name. */
+.shop-item.sib-row { flex-wrap: wrap; }
+.shop-item.sib-row .shop-info { flex: 1; min-width: 0; }
+.shop-item.sib-row > .col { flex-basis: 100%; }
+.shop-item.sib-row > .col .row { gap: 6px; }

@@ -108,7 +108,7 @@
     };
     BG.wardrobe = { SEASONS, NEW, kit, geo, EARS, hoodBack, hoodRing };
     const seasonTick = (s) => {
-        const mo = s.month % 12, kid = s.stage && s.stage !== 'adult';
+        const mo = (s.month - 1) % 12, kid = s.stage && s.stage !== 'adult';
         for (const [key, x] of Object.entries(SEASONS)) {
             if (x.m !== mo) continue;
             const look = s.avatar && s.avatar.look, w = look && NEW[look.wear], dressed = w && (w.season === key || (key === 'halloween' && w.cat === 'cozy' && look.wear.startsWith('onesie')));
