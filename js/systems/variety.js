@@ -98,6 +98,12 @@
         seen.push(line); while (seen.length > Math.max(1, Math.min(10, all.length - 2))) seen.shift();
         return line;
     };
+    // A line that mentions "the dog" (or the cat, hamster...) only fits a home that has one.
+    VY.petKinds = (s) => new Set([...((s.family && s.family.pets) || []), ...(s.pets || [])].map(p => p.kind));
+    VY.petsOk = (s, line) => {
+        const kinds = VY.petKinds(s);
+        return [...String(line).matchAll(/\bthe (dog|cat|hamster|bunny|fish)\b/gi)].every(m => kinds.has(m[1].toLowerCase()));
+    };
     const TIERS = () => (BG.parentmood ? Object.entries(BG.parentmood.LABEL) : []);
     const parentIn = (s, text) => { const ps = s.family ? s.family.parents.filter(p => p.alive) : []; return ps.find(p => text.includes(p.role)) || U.pick(ps) || null; };
     VY.rewrite = (s, id, title, text, tone) => {
@@ -113,7 +119,9 @@
         if (!list.length) return text;
         const p = parentIn(s, body), names = BG.family && BG.family.names && s.family ? BG.family.names(s.family) : 'your family';
         const fillx = (x) => { x = x.replace(/\{names\}/g, names); return p ? U.pf(p, x.replace(/\{p\}/g, p.role)) : x.replace(/\{p\}/g, 'your parent'); };
-        const line = VY.pick(s, `${id}:${tier}`, list.map(fillx), body);
+        const owned = list.filter(x => VY.petsOk(s, x));
+        if (!owned.length) return text;
+        const line = VY.pick(s, `${id}:${tier}`, owned.map(fillx), body);
         return line + tail + label;
     };
     // Catch the first note an action writes and swap its story.

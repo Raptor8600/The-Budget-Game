@@ -165,7 +165,8 @@
     PM.tick = (s) => {
         if (!s.kid || s.stage === 'adult' || age(s) < 3) return;
         const t = PM.standing(s); if (!t || !U.chance(0.06)) return;
-        const sib = PM.favSib(s), list = PM.MOMENTS[t].filter(o => o[5] !== 'sib' || (t === 'fav' ? (s.siblings || []).length : sib));
+        const sib = PM.favSib(s), list = PM.MOMENTS[t].filter(o => (o[5] !== 'sib' || (t === 'fav' ? (s.siblings || []).length : sib)) && (!BG.variety || BG.variety.petsOk(s, o[1])));
+        if (!list.length) return;
         const o = U.pick(list), f = s.family, k = s.kid, p = U.pick(alive(f)).role;
         const other = sib || U.pick(KL.bornSibs ? KL.bornSibs(s) : []) || { name: 'your sibling' };
         const fill = (x) => U.pf(p, x.replace(/\{p\}/g, p).replace(/\{sib\}/g, other.name));

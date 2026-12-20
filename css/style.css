@@ -757,3 +757,7 @@ a.btn.primary.ts-cta { box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 
     .ts-chip { font-size: .8rem; padding: 6px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .ts-blob, .ts-float, .ts-title { animation: none; } .ts-float { display: none; } }
+
+/* Venmo tip link in the top bar: a quiet icon next to the theme toggle. */
+.tip-link { display: inline-grid; place-items: center; text-decoration: none; margin-right: .35rem; opacity: .8; }
+.tip-link:hover, .tip-link:focus-visible { opacity: 1; }

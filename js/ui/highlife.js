@@ -71,7 +71,7 @@
         if (id === 'post') {
             if (U.chance(0.22)) { G.adjust(s, 'fame', 1); G.adjust(s, 'happiness', -6); return say('📱 The comments', 'Strangers had a lot of opinions about your face, your outfit and your famous parent. You turned your phone off.', 'bad'); }
             G.adjust(s, 'fame', 2); pop(s, 3); G.adjust(s, 'happiness', 3);
-            return say('📱 It went viral', U.pick(['A video of you and the dog got 4 million views.', 'You posted a throwback with your parent. The internet loved it.', 'A brand slid into your DMs.']));
+            return say('📱 It went viral', U.pick(['A video of you dancing in the kitchen got 4 million views.', 'You posted a throwback with your parent. The internet loved it.', 'A brand slid into your DMs.']));
         }
         G.adjust(s, 'fame', -2); G.adjust(s, 'happiness', 4); F.adjustBond(s, 3);
         return say('🌳 Just a kid', `A whole day with no cameras. ${who} wore a hat and sunglasses and you got ice cream like normal people.`);

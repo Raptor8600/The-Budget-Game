@@ -488,7 +488,7 @@
         <div class="row wrap">${btn('reset-life', '🔄 Start a new life', { kind: 'danger' })}${btn('factory-reset', '⚠️ Factory reset', { kind: 'ghost' })}</div>
         <small>A new life keeps your achievements. A factory reset wipes everything, achievements included.</small>`)}
     ${card('💜 About', `<p>The Budget Game makes learning personal finance fun and accessible: markets, saving, debt and life's surprises, with room for every identity.</p>
-        <p>Venmo: <strong>@Raptor8600</strong></p>`)}`;
+        <p class="row wrap" style="align-items:center;gap:.5rem"><span>Enjoying the game? Tips help keep it free.</span><a class="btn sm" href="https://venmo.com/u/Raptor8600" target="_blank" rel="noopener">💸 Tip on Venmo (@Raptor8600)</a></p>`)}`;
 
     // ---- Month recap ------------------------------------------------------------
     V.recap = (r) => {

@@ -9,14 +9,15 @@
     const pickName = (sex) => U.pick(D.NAMES[sex] || D.NAMES.girl);
 
     // ---- Making a family -----------------------------------------------------------------
-    // o: { bracket, love, generosity, strictness, stability, reputation, last, single, sameSex } (any may be omitted = random)
+    // o: { bracket, love, generosity, strictness, stability, reputation, last, single, singleRole ('Mom'|'Dad'), sameSex (true | 'ff' | 'mm') } (any may be omitted = random)
     F.make = (s, o = {}) => {
         const bracket = D.FAMILY_BRACKETS[o.bracket] ? o.bracket : U.weighted(Object.fromEntries(Object.entries(D.FAMILY_BRACKETS).map(([k, b]) => [k, b.weight])));
         const B = D.FAMILY_BRACKETS[bracket];
         const single = o.single !== undefined ? o.single : U.chance(bracket === 'poverty' ? 0.4 : bracket === 'working' ? 0.25 : 0.12);
         const sameSex = !single && (o.sameSex !== undefined ? o.sameSex : U.chance(0.07));
         const last = o.last || U.pick(D.NAMES.last);
-        const roles = single ? [U.pick(['Mom', 'Mom', 'Dad'])] : sameSex ? (U.chance(0.5) ? ['Mom', 'Mama'] : ['Dad', 'Papa']) : ['Mom', 'Dad'];
+        const moms = sameSex === 'ff' || (sameSex === true && U.chance(0.5)); // dev can force 'ff' (two moms) or 'mm' (two dads)
+        const roles = single ? [o.singleRole || U.pick(['Mom', 'Mom', 'Dad'])] : sameSex ? (moms ? ['Mom', 'Mama'] : ['Dad', 'Papa']) : ['Mom', 'Dad'];
         const jobs = D.PARENT_JOBS[bracket];
         const total = U.randInt(B.income[0], B.income[1]);
         const parents = roles.map((role, i) => ({

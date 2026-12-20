@@ -22,7 +22,7 @@
         cuddle: {
             fav: [['🤗 The best cuddles', '{p} wrapped you in a blanket burrito and called you "my whole heart."', 7, 3]],
             good: [['🤗 Cuddles', '{p} held you on the couch through a whole cartoon.', 5, 2]],
-            bad: [['🤗 "Not now"', '{p} was busy. You hugged the dog instead.', -3, -1]]
+            bad: [['🤗 "Not now"', '{p} was busy. You hugged your pillow instead.', -3, -1]]
         },
         read: {
             fav: [['📖 Every voice', '{p} did all the voices, read it three times, and let you stay up "just ten more minutes."', 6, 3, (s, k) => sk(k, 'smarts', 1.2)]],
@@ -72,7 +72,7 @@
         makefriend: {
             fav: [['🤝 A new friend', 'You made a friend. {p} invited {their} whole family for dinner within a week.', 5, 2, (s, k) => sk(k, 'social', 1.5)]],
             good: [['🤝 A new friend', '{p} asked about your new friend all through dinner.', 4, 1, (s, k) => sk(k, 'social', 1.2)]],
-            bad: [['🤝 A new friend', '{p} didn\'t ask. You told the dog about it.', 2, 0, (s, k) => sk(k, 'social', 1)]]
+            bad: [['🤝 A new friend', '{p} didn\'t ask. You told your stuffed animals about it.', 2, 0, (s, k) => sk(k, 'social', 1)]]
         },
         gym: {
             fav: [['🏋️ Gym buddy', '{p} bought you a gym membership, new shoes, and started coming with you.', 5, 2, (s, k) => sk(k, 'athletic', 1.8)]],
